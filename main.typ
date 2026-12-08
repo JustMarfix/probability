@@ -21,6 +21,9 @@
 #include "sections/10-multivariate/!sec.typ"
 #include "sections/11-conditional/!sec.typ"
 #include "sections/12-simulation-2/!sec.typ"
+#include "sections/13-cond-expectation/!sec.typ"
+#include "sections/14-lln/!sec.typ"
+#include "sections/15-monte-carlo/!sec.typ"
 
 #if config.appendix {
   include "appendix.typ"
