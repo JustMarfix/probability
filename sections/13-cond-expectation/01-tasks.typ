@@ -71,7 +71,7 @@
   + Найдите $DD[Y]$.
   + Найдите условную PDF $f_(Y | X) (y | x)$ СВ $Y$ при условии $X = x$.
   + Найдите совместную PDF $f_(X, Y) (x, y)$ СВ $X$ и $Y$.
-  + Найдите PDF $Y$. (Полученное распределение $Y$ является частным случаем *распределения Парето II-го типа*, или *распределения Ломакса* с плотностью $f(x) = alpha/lambda (1 + x/lambda)^(-(alpha + 1)) bb(1)_((0, infinity)) (x)$, $alpha, lambda > 0$.)
+  + Найдите PDF $Y$.
 ]
 
 #solve[
@@ -90,10 +90,6 @@
     $ f_Y (y) = integral_0^infinity lambda x e^(-(lambda + y) x) dif x = boxed(lambda/(lambda + y)^2 bb(1)_((0, infinity)) (y)) = 1/lambda (1 + y/lambda)^(-2) bb(1)_((0, infinity)) (y). $
     Это распределение Ломакса с $alpha = 1$ и тем же $lambda$. Проверка нормировки: $integral_0^infinity lambda (lambda + y)^(-2) dif y = lambda dot 1\/lambda = 1$. Функция распределения $F_Y (y) = y\/(lambda + y)$, медиана равна $lambda$.
 
-    #notice[
-      Хвост $PP(Y > y) = lambda\/(lambda + y) tilde lambda\/y$ -- «тяжёлый»: убывает как $1\/y$, а не экспоненциально. У Ломакса $EE$ конечно только при $alpha > 1$, а $DD$ -- только при $alpha > 2$. У нас $alpha = 1$, что согласуется с п. 2--3.
-    ]
-
   #notice(name: "вариант с интенсивностью 1/x")[
     Пусть теперь $Y | X = x sim "Exp"(1\/x)$. С интенсивностью $1\/x$ то среднее время профессора равно $x$ -- времени предыдущего покупателя. Модель естественнее, и все моменты становятся конечными.
     + $EE[Y | X = x] = x$, $DD[Y | X = x] = x^2$, $EE[Y | X] = X$, $DD[Y | X] = X^2$.
@@ -103,8 +99,6 @@
     + $f_(X, Y) (x, y) = lambda/x e^(-lambda x - y\/x) bb(1)_((0, infinity)) (x) bb(1)_((0, infinity)) (y)$.
     + Интеграл $f_Y (y) = integral_0^infinity lambda/x e^(-lambda x - y\/x) dif x$ в элементарных функциях не берётся. По табличной формуле $integral_0^infinity x^(nu - 1) e^(-a x - b\/x) dif x = 2 (b\/a)^(nu\/2) K_nu (2 sqrt(a b))$ ($K_nu$ -- модифицированная функция Бесселя второго рода) при $nu = 0$:
       $ f_Y (y) = boxed(2 lambda K_0 (2 sqrt(lambda y)) bb(1)_((0, infinity)) (y)), quad PP(Y > y) = EE[e^(-y\/X)] = 2 sqrt(lambda y) K_1 (2 sqrt(lambda y)). $
-
-    *Проверка.* Так как $x E sim "Exp"(1\/x)$ при $E sim "Exp"(1)$, можно считать $Y = X E$, где $E perp X$ -- произведение двух независимых экспонент. Тогда $EE[Y] = EE[X] EE[E] = 1\/lambda$ и $EE[Y^2] = EE[X^2] EE[E^2] = 2\/lambda^2 dot 2 = 4\/lambda^2$, откуда $DD[Y] = 3\/lambda^2$ #h(0.3em) . Нормировка: заменой $u = 2 sqrt(lambda y)$ получаем $integral_0^infinity 2 lambda K_0 (2 sqrt(lambda y)) dif y = integral_0^infinity u K_0 (u) dif u = 1$.
   ]
 ]
 
@@ -199,7 +193,7 @@
     Т.е. таблица $10 times 10$ с нулями на диагонали и $1\/90$ вне её -- равномерное распределение на 90 упорядоченных парах различных цифр.
   + В каждом столбце $y$ ровно 9 ненулевых клеток:
     $ p_Y (y) = sum_(x != y) 1/90 = 9/90 = boxed(1/10), quad y in {0, dots, 9}, $
-    т.е. $Y$ тоже равномерна на цифрах (по симметрии $X <-> Y$ это и не удивительно).
+    т.е. $Y$ тоже равномерна на цифрах.
   + Сумма всех цифр $0 + dots + 9 = 45$, без $x$ остаётся $45 - x$ на 9 значений:
     $ EE[Y | X = x] = boxed((45 - x)/9 = 5 - x/9), quad EE[Y | X] = boxed(5 - X/9). $
   + $ EE[Y] = EE[5 - X/9] = 5 - 4.5/9 = boxed(4.5), $

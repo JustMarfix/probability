@@ -36,18 +36,15 @@
   + $X + Y$ принимает значения в $NN_0$, и для $n in NN_0$ по формуле дискретной свёртки (слагаемые с $k > n$ или $k < 0$ нулевые)
     $ PP(X + Y = n) = sum_(k = 0)^n e^(-lambda) lambda^k/k! dot e^(-mu) mu^(n - k)/(n - k)! = e^(-(lambda + mu))/n! sum_(k = 0)^n binom(n, k) lambda^k mu^(n - k) = e^(-(lambda + mu)) (lambda + mu)^n/n!. $
     Значит, $X + Y sim boxed("Poiss"_(lambda + mu))$.
-
-    *Через MGF:* $M_(X + Y) (t) = M_X (t) M_Y (t) = e^(lambda (e^t - 1)) e^(mu (e^t - 1)) = e^((lambda + mu)(e^t - 1))$ -- это MGF $"Poiss"_(lambda + mu)$, а MGF, конечная в окрестности нуля, однозначно определяет распределение.
   + По формуле свёртки плотностей
     $ f_(X + Y) (z) = integral_RR 1/(2 pi) e^(-x^2\/2) e^(-(z - x)^2\/2) dif x. $
     Выделяем полный квадрат: $x^2 + (z - x)^2 = 2 x^2 - 2 x z + z^2 = 2 (x - z\/2)^2 + z^2\/2$. Поэтому
     $ f_(X + Y) (z) = 1/(2 pi) e^(-z^2\/4) integral_RR e^(-(x - z\/2)^2) dif x = 1/(2 pi) e^(-z^2\/4) sqrt(pi) = 1/sqrt(2 pi dot 2) e^(-z^2\/(2 dot 2)), $
     где мы воспользовались $integral_RR e^(-u^2) dif u = sqrt(pi)$. Это плотность $cal(N)(0, 2)$: $X + Y sim boxed(cal(N)(0, 2))$.
 
-    *Через MGF:* $M_(X + Y) (t) = e^(t^2\/2) e^(t^2\/2) = e^(2 t^2\/2)$ -- MGF $cal(N)(0, 2)$ (задача 2 первого семинара модуля). Вообще, $cal(N)(mu_1, sigma_1^2) * cal(N)(mu_2, sigma_2^2) = cal(N)(mu_1 + mu_2, sigma_1^2 + sigma_2^2)$.
   + По определению, интегрируя сначала по $delta_a$, потом по $delta_b$ (интеграл функции по $delta_c$ -- это её значение в точке $c$):
     $ (delta_a * delta_b)(B) = integral_RR integral_RR bb(1)_B (x + y) thin delta_a (dif x) thin delta_b (dif y) = integral_RR bb(1)_B (a + y) thin delta_b (dif y) = bb(1)_B (a + b) = delta_(a + b) (B). $
-    Итак, $delta_a * delta_b = boxed(delta_(a + b))$. Вероятностный смысл: если $X equiv a$, $Y equiv b$ (константы независимы с чем угодно), то $X + Y equiv a + b$.
+    Итак, $delta_a * delta_b = boxed(delta_(a + b))$.
 ]
 
 #task(name: "2")[
@@ -88,7 +85,6 @@
       [$p_(Y | X) (y | 100)$], [0.4], [0.2], [0.4],
       [$p_(Y | X) (y | 250)$], [0.1], [0.3], [0.6],
     ))
-    Условные распределения при разных $x$ различны -- ещё одно доказательство того, что $X$ и $Y$ зависимы (у независимых величин условное распределение совпадает с безусловным).
   + Теперь делим столбцы на их суммы $p_Y (y)$:
     #align(center, table(
       columns: 3,
@@ -127,7 +123,6 @@
     $ f_X (x) = integral_0^(1 - x) 24 x y dif y = boxed(12 x (1 - x)^2 bb(1)_([0, 1]) (x)), quad f_Y (y) = boxed(12 y (1 - y)^2 bb(1)_([0, 1]) (y)). $
   + Для $x in (0, 1)$ (там $f_X (x) > 0$):
     $ f_(Y | X) (y | x) = (24 x y)/(12 x (1 - x)^2) = boxed((2 y)/(1 - x)^2 bb(1)_([0, 1 - x]) (y)). $
-    При фиксированном $x$ величина $Y$ живёт на отрезке $[0, 1 - x]$, и плотность на нём линейно растёт. Проверка: $integral_0^(1 - x) 2 y\/(1 - x)^2 dif y = 1$. #h(0.3em)
   + Аналогично (или по симметрии $x <-> y$), для $y in (0, 1)$:
     $ f_(X | Y) (x | y) = boxed((2 x)/(1 - y)^2 bb(1)_([0, 1 - y]) (x)). $
   + При $x = 0.5$: $f_(Y | X) (y | 0.5) = (2 y)/0.25 = 8 y$ на $[0, 0.5]$, поэтому

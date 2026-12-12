@@ -24,6 +24,8 @@
 #include "sections/13-cond-expectation/!sec.typ"
 #include "sections/14-lln/!sec.typ"
 #include "sections/15-monte-carlo/!sec.typ"
+#include "sections/16-clt/!sec.typ"
+#include "sections/17-clt-2/!sec.typ"
 
 #if config.appendix {
   include "appendix.typ"
